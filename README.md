@@ -1,2 +1,2 @@
 # tebak-gambar
-Buat Junior saja
+game tebak gambar
