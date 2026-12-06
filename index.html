@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Tebak Gambar Cinta 🖼️</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#241345;--bg2:#4b2a86;--pink:#ff4f93;--gold:#ffd166;--mint:#7ef0c8;--cream:#fff4ec}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--cream);display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(circle at 50% 0%,var(--bg2),var(--bg1) 70%)}
+#wrap{position:relative;width:min(94vw,460px);aspect-ratio:3/4.4;max-height:96vh;border-radius:28px;overflow:hidden;
+  background:linear-gradient(rgba(36,19,69,.62),rgba(26,12,52,.9)),url('foto1.PNG') center/cover no-repeat,#1a0c34;
+  box-shadow:0 0 0 4px var(--gold),0 0 0 9px rgba(255,209,102,.22),0 24px 60px rgba(0,0,0,.5);
+  display:flex;flex-direction:column;padding:12px 14px}
+.hud{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:clamp(13px,3.8vw,18px)}
+.hud div{background:rgba(0,0,0,.4);padding:4px 12px;border-radius:999px;white-space:nowrap}
+#gambar{margin:12px 0 4px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:rgba(255,244,236,.13);border:3px dashed var(--gold);border-radius:22px;padding:10px;
+  font-size:clamp(48px,17vw,84px);line-height:1.15;letter-spacing:6px;min-height:clamp(100px,30vw,150px);animation:masuk .4s}
+@keyframes masuk{from{transform:scale(.85);opacity:0}}
+#tema{text-align:center;font-size:14px;opacity:.85;margin-bottom:4px}
+#jawab{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:8px 16px}
+#jawab.geser{animation:geser .4s}
+@keyframes geser{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.w{display:flex;gap:5px}
+.s{width:clamp(26px,8vw,36px);height:clamp(34px,10.5vw,46px);border-radius:10px;background:rgba(255,255,255,.15);border:0;border-bottom:4px solid var(--gold);
+  color:#241345;font:inherit;font-weight:700;font-size:clamp(18px,6vw,26px);cursor:pointer}
+.s.isi{background:var(--cream)}
+.s.kunci{background:var(--mint);cursor:default}
+.s.benar{background:var(--mint);border-color:#2fa384}
+#info{min-height:34px;text-align:center;font-weight:700;font-size:clamp(14px,4vw,18px);display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+#pool{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:6px}
+#pool button{font:inherit;font-weight:700;font-size:clamp(15px,4.4vw,20px);height:clamp(38px,10.5vw,46px);border:0;border-radius:10px;cursor:pointer;
+  background:var(--cream);color:#241345;box-shadow:0 3px 0 #b9a99c}
+#pool button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+#pool button:disabled{opacity:.25;box-shadow:none;cursor:default}
+.s:focus-visible,#pool button:focus-visible,.ico:focus-visible,button.main:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.bawah{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.ico{height:44px;min-width:44px;border-radius:999px;border:0;background:rgba(0,0,0,.45);font:inherit;font-weight:700;font-size:17px;cursor:pointer;color:#fff;padding:0 14px}
+.ico:disabled{opacity:.4;cursor:default}
+.layar{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:28px;gap:14px;background:rgba(26,12,52,.76);backdrop-filter:blur(4px)}
+.layar.hide{display:none}
+h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(32px,9.5vw,48px);line-height:1.15;color:var(--gold);text-shadow:0 3px 0 #8a5a12}
+.layar p{font-size:clamp(15px,4.2vw,18px);line-height:1.5;max-width:30ch;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.big{font-size:68px;animation:detak 1s ease-in-out infinite}
+@keyframes detak{0%,100%{transform:scale(1)}15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.chip{background:rgba(0,0,0,.45);border:2px solid var(--pink);border-radius:999px;padding:8px 22px;font-weight:700;font-size:clamp(15px,4.3vw,19px)}
+button.main{font:inherit;font-weight:700;font-size:20px;color:#3a0f2c;background:linear-gradient(180deg,#ffe29a,#ffb347);
+  border:0;border-radius:999px;padding:12px 34px;cursor:pointer;box-shadow:0 6px 0 #b9741a}
+button.main:active{transform:translateY(5px);box-shadow:0 1px 0 #b9741a}
+@media (prefers-reduced-motion:reduce){.big,#gambar,#jawab.geser{animation:none}}
+
+#hadiah{--aksen:var(--gold);z-index:7;background:rgba(20,8,40,.88);overflow:auto;justify-content:flex-start;padding-top:22px;gap:10px}
+#hadiah .big{font-size:56px}
+#hadiah h1{font-size:clamp(28px,8vw,40px)}
+.pilihan{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pilihan button{font:inherit;font-size:14px;font-weight:600;color:var(--cream);background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;cursor:pointer}
+.pilihan button.on{background:var(--pink);border-color:var(--pink)}
+.pilihan button:focus-visible,#wish:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#wish{width:100%;max-width:340px;height:84px;border-radius:16px;border:2px solid var(--aksen);padding:10px 12px;font:inherit;font-size:16px;color:#3a0f2c;background:var(--cream);resize:none}
+#hadiah .sub{font-size:13px;opacity:.85;max-width:34ch}
+button.main.sec{background:linear-gradient(180deg,#ffd6e6,#ff9ec4);box-shadow:0 6px 0 #b8456f;font-size:18px;padding:10px 28px}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div class="hud"><div>Soal <span id="no">1</span>/<span id="tot">10</span></div><div>⭐ <span id="sk">0</span></div></div>
+  <div id="gambar" aria-label="Gambar teka-teki"></div>
+  <div id="tema">Gambar apakah ini? Susun hurufnya!</div>
+  <div id="jawab"></div>
+  <div id="info"></div>
+  <div id="pool"></div>
+  <div class="bawah">
+    <button class="ico" id="bMenu" aria-label="Kembali ke menu">🏠</button>
+    <button class="ico" id="bHint">💡 Bantuan (<span id="sisa">6</span>)</button>
+    <button class="ico" id="mute" aria-label="Musik nyala/mati">🔊</button>
+  </div>
+
+  <div class="layar" id="mulai">
+    <div class="big">🖼️</div>
+    <h1>Tebak Gambar Cinta</h1>
+    <p id="sapa"></p>
+    <div class="chip" id="rekor"></div>
+    <p style="font-size:14px;opacity:.85">Lihat gambarnya, lalu susun huruf menjadi jawaban yang tepat.</p>
+    <button class="main" id="bPlay">▶ Play</button>
+  </div>
+
+  <div class="layar hide" id="hadiah">
+    <div class="big">🎁</div>
+    <h1>Hadiah Untukmu!</h1>
+    <p id="hadiahTanya"></p>
+    <div class="pilihan" id="pilihan"></div>
+    <textarea id="wish" maxlength="200" placeholder="Tulis keinginanmu di sini..." aria-label="Keinginanmu"></textarea>
+    <button class="main" id="btnKirim">Kirim lewat WhatsApp 💌</button>
+    <button class="main sec" id="btnSalin">Salin pesan</button>
+    <button class="main sec" id="btnKembali">Kembali</button>
+    <p class="sub" id="status"></p>
+  </div>
+
+  <div class="layar hide" id="akhir">
+    <div class="big">🏆</div>
+    <h1 id="hAkhir">Selesai!</h1>
+    <p id="infoAkhir"></p>
+    <p id="pesan"></p>
+    <button class="main" id="btnHadiah" style="display:none">🎁 Ambil Hadiah</button>
+    <button class="main" id="bUlang">Main Lagi</button>
+  </div>
+</div>
+
+<script>
+/* ===== UBAH BAGIAN INI ===== */
+const NAMA  = "Sayang";
+// Pesan cinta: tiap menang muncul satu pesan yang BERBEDA dari daftar ini. Ganti / tambah sesukamu!
+const PESAN_LIST = [
+  "Kamu adalah alasan aku tersenyum setiap hari. Aku sayang kamu! 💕",
+  "Terima kasih sudah sabar, setia, dan selalu ada buat aku. 🥰",
+  "Bersamamu, hal-hal sederhana terasa istimewa. Aku beruntung punya kamu. 💖",
+  "Kalau ada game cinta, kamu selalu juara di hatiku. 🏆💘",
+  "Aku tidak butuh hadiah apa-apa, cukup kamu ada di sampingku. ❤️",
+  "Hari-hariku lebih berwarna sejak ada kamu. Jangan pernah berubah ya! 🌈",
+  "Kamu rumah ternyaman buat aku pulang. Aku sayang kamu selamanya. 🏡💞",
+  "Kamu hebat di game ini, tapi jauh lebih hebat sebagai pacarku. 😘",
+  "Semoga kita terus bareng-bareng sampai tua, ya. Janji? 🤝💍",
+  "Satu kemenangan buat kamu, sejuta peluk dariku. 🤗",
+  "Makasih sudah jadi orang yang paling mengerti aku. Love you! 💌",
+  "Apa pun yang terjadi, aku selalu pilih kamu. 💗"
+];
+function pesanAcak() {   // tidak mengulang pesan yang sama dua kali berturut-turut
+  let last = -1; try { last = +localStorage.getItem('pesanTerakhir'); } catch (e) {}
+  let i; do { i = Math.random() * PESAN_LIST.length | 0; } while (i === last && PESAN_LIST.length > 1);
+  try { localStorage.setItem('pesanTerakhir', i); } catch (e) {}
+  return PESAN_LIST[i];
+}
+const NAMA_KAMU = "Sayang";  // namamu / panggilanmu, muncul di pesan WhatsApp
+const NOMOR_WA  = "";        // nomor WhatsApp KAMU, format 628123456789 (tanpa + dan 0 di depan)
+// Kumpulan soal: g = gambar (emoji), k = jawaban (HURUF BESAR, spasi boleh). Tambah sendiri kalau mau!
+const SOAL_ALL = [
+  { g: '🌹🕯️🍷',   k: 'ROMANTIS' },
+  { g: '👫🍽️🎬',   k: 'KENCAN' },
+  { g: '🤗',        k: 'PELUKAN' },
+  { g: '😤💚',      k: 'CEMBURU' },
+  { g: '🥺💭👫',    k: 'RINDU' },
+  { g: '🤵💍🙏',    k: 'LAMARAN' },
+  { g: '👰🤵⛪',    k: 'PERNIKAHAN' },
+  { g: '🌙🍯',      k: 'BULAN MADU' },
+  { g: '💌✍️',      k: 'SURAT CINTA' },
+  { g: '🍫🎁',      k: 'COKELAT' },
+  { g: '🐕❤️',      k: 'SETIA' },
+  { g: '1️⃣❤️',     k: 'CINTA PERTAMA' },
+  { g: '✈️📱🌍',    k: 'JARAK JAUH' },
+  { g: '📸👫',      k: 'FOTO BERDUA' },
+  { g: '🌃📅💑',    k: 'MALAM MINGGU' },
+  { g: '🏖️🌇💑',    k: 'PANTAI' },
+  { g: '👩‍❤️‍👨',     k: 'PACARAN' },
+  { g: '🎁🎀',      k: 'HADIAH' }
+];
+const JUMLAH = Math.min(10, SOAL_ALL.length);   // banyak soal per permainan
+/* =========================== */
+const $ = id => document.getElementById(id);
+$('sapa').textContent = `Hai ${NAMA}! Tebak apa arti gambar-gambar ini. Yuk buktikan kamu jago!`;
+$('tot').textContent = JUMLAH;
+
+// ---------- musik semangat & efek (Web Audio) ----------
+let ac, master, musicOn = true, timer, step = 0, nextT = 0;
+const BPM = 160, S = 60 / BPM / 2;
+const chords = [[262,330,392],[196,247,294],[220,262,330],[175,220,262]], roots = [131,98,110,87];
+const mel = [659,784,1047,784,659,784,880,784, 587,784,988,784,587,784,988,1175,
+             659,880,1047,880,659,880,1319,1047, 698,880,1047,880,698,784,880,1047];
+function tone(f, t, d, type, v) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + d);
+}
+function noise(t, d, v, hz) {
+  const n = ac.sampleRate * d, b = ac.createBuffer(1, n, ac.sampleRate), x = b.getChannelData(0);
+  for (let i = 0; i < n; i++) x[i] = Math.random() * 2 - 1;
+  const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter();
+  f.type = 'highpass'; f.frequency.value = hz; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+  s.buffer = b; s.connect(f); f.connect(g); g.connect(master); s.start(t);
+}
+function schedule() {
+  while (nextT < ac.currentTime + 0.25) {
+    const bar = (step >> 3) % 4, pos = step % 8, c = chords[bar];
+    tone(mel[step % 32], nextT, S * 1.5, 'square', .04);
+    tone(c[pos % 3] * 2, nextT, S * .9, 'triangle', .05);
+    tone(roots[bar] * (pos % 2 ? 2 : 1), nextT, S * 1.2, 'sawtooth', .06);
+    if (pos % 2 === 0) { tone(150, nextT, .04, 'sine', .3); tone(60, nextT + .01, .16, 'sine', .4); }
+    if (pos % 4 === 2) noise(nextT, .12, .2, 1800);
+    noise(nextT, pos % 2 ? .07 : .03, pos % 2 ? .14 : .07, 7500);
+    nextT += S; step++;
+  }
+}
+function startMusic() {
+  if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.connect(ac.destination); }
+  ac.resume(); master.gain.value = musicOn ? .8 : 0;
+  if (!timer) { nextT = ac.currentTime + .05; timer = setInterval(schedule, 60); }
+}
+function sfx(k) {
+  if (!ac || !musicOn) return; const t = ac.currentTime;
+  if (k === 'tap') tone(760, t, .05, 'square', .06);
+  if (k === 'bad') { tone(200, t, .2, 'sawtooth', .1); tone(150, t + .08, .2, 'sawtooth', .1); }
+  if (k === 'win') [523,659,784,1047,1319,1568].forEach((f, i) => tone(f, t + i * .07, .2, 'square', .12));
+  if (k === 'skip') tone(330, t, .15, 'triangle', .12);
+}
+$('mute').onclick = () => { musicOn = !musicOn; $('mute').textContent = musicOn ? '🔊' : '🔇'; if (master) master.gain.value = musicOn ? .8 : 0; };
+
+// ---------- game ----------
+let SOAL = [], idx, kunci, slots, pool, salah, hintKata, skor, bantuan, benar, aktif = false, selesai = false;
+const KR = 'tebakGambarRekor'; let best = 0;
+try { best = +localStorage.getItem(KR) || 0; } catch (e) {}
+const show = id => { ['mulai','akhir'].forEach(x => $(x).classList.toggle('hide', x !== id)); $('hadiah').classList.add('hide'); };
+const showRekor = () => $('rekor').textContent = `🏆 Skor tertinggi: ${best}`;
+function acak(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function render() {
+  const box = $('jawab'); box.innerHTML = ''; let w = null;
+  slots.forEach((s, i) => {
+    if (s.sp) { w = null; return; }
+    if (!w) { w = document.createElement('div'); w.className = 'w'; box.appendChild(w); }
+    const b = document.createElement('button'); b.className = 's';
+    if (s.v !== null) { b.textContent = pool[s.v].ch; b.classList.add('isi'); if (s.lock) b.classList.add('kunci'); if (selesai && s.ok) b.classList.add('benar'); }
+    b.setAttribute('aria-label', s.v !== null ? `Huruf ${pool[s.v].ch}, ketuk untuk menghapus` : 'Kotak kosong');
+    b.onclick = () => hapus(i); w.appendChild(b);
+  });
+  const p = $('pool'); p.innerHTML = '';
+  pool.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t.ch; b.disabled = t.used || selesai || !aktif; b.onclick = () => taruh(i); p.appendChild(b); });
+  $('sk').textContent = skor; $('no').textContent = idx + 1; $('sisa').textContent = bantuan;
+  $('bHint').disabled = !aktif || selesai || bantuan <= 0;
+}
+function mulaiSoal() {
+  const a = SOAL[idx]; kunci = a.k.toUpperCase(); salah = 0; hintKata = 0; selesai = false;
+  $('gambar').textContent = a.g; $('gambar').style.animation = 'none'; void $('gambar').offsetWidth; $('gambar').style.animation = '';
+  $('info').textContent = '';
+  slots = [...kunci].map(ch => ch === ' ' ? { sp: true } : { ch, v: null, lock: false });
+  const huruf = [...kunci.replace(/ /g, '')], abjad = 'AAIUEBCDGHKLMNPRSTY';
+  const extra = Math.max(4, 12 - huruf.length); // minimal 12 huruf di papan
+  for (let i = 0; i < extra; i++) huruf.push(abjad[Math.random() * abjad.length | 0]);
+  pool = acak(huruf).map(ch => ({ ch, used: false }));
+  render();
+}
+function taruh(pi) {
+  if (!aktif || selesai || pool[pi].used) return;
+  const s = slots.find(x => !x.sp && !x.lock && x.v === null); if (!s) return;
+  s.v = pi; pool[pi].used = true; sfx('tap'); render();
+  if (slots.every(x => x.sp || x.v !== null)) cek();
+}
+function hapus(si) {
+  const s = slots[si]; if (!aktif || selesai || s.sp || s.lock || s.v === null) return;
+  pool[s.v].used = false; s.v = null; render();
+}
+function cek() {
+  const tebak = slots.map(s => s.sp ? ' ' : pool[s.v].ch).join('');
+  if (tebak === kunci) {
+    selesai = true; benar++; const p = Math.max(20, 100 - salah * 20 - hintKata * 30); skor += p;
+    slots.forEach(s => s.ok = true); sfx('win'); render();
+    $('info').textContent = `Benar! +${p} `; tombolLanjut();
+  } else {
+    salah++; sfx('bad'); $('info').textContent = 'Belum tepat, coba ubah lagi!';
+    const j = $('jawab'); j.classList.remove('geser'); void j.offsetWidth; j.classList.add('geser');
+  }
+}
+function tombolLanjut() {
+  const b = document.createElement('button'); b.className = 'main'; b.style.cssText = 'font-size:16px;padding:8px 22px';
+  b.textContent = idx === SOAL.length - 1 ? 'Lihat hasil' : 'Lanjut ▶'; b.onclick = lanjut; $('info').appendChild(b); b.focus();
+}
+function lanjut() { if (idx === SOAL.length - 1) return akhir(); idx++; mulaiSoal(); }
+function akhir() {
+  aktif = false;
+  const baru = skor > best; if (baru) { best = skor; try { localStorage.setItem(KR, best); } catch (e) {} }
+  const lulus = benar >= Math.ceil(SOAL.length * .6);
+  $('hAkhir').textContent = lulus ? 'Kamu Hebat!' : 'Lumayan!';
+  $('infoAkhir').textContent = `${NAMA}, kamu benar ${benar} dari ${SOAL.length} soal dengan skor ${skor}. ${baru ? '🎉 Rekor baru!' : ''} ${lulus ? 'Kamu jagoan tebak gambar 🥰' : 'Coba lagi, pasti bisa lebih baik 💪'}`;
+  $('pesan').textContent = lulus ? pesanAcak() : 'Jangan menyerah, coba lagi ya! 💪'; $('btnHadiah').style.display = lulus ? 'block' : 'none'; showRekor(); show('akhir');
+}
+function play() {
+  startMusic(); SOAL = acak(SOAL_ALL.slice()).slice(0, JUMLAH); idx = 0; skor = 0; bantuan = 6; benar = 0; aktif = true;
+  show(''); mulaiSoal();
+}
+$('bHint').onclick = () => {
+  if (!aktif || selesai || bantuan <= 0) return;
+  const si = slots.findIndex(s => !s.sp && !s.lock && (s.v === null || pool[s.v].ch !== s.ch)); if (si < 0) return;
+  const s = slots[si]; if (s.v !== null) { pool[s.v].used = false; s.v = null; }
+  const pi = pool.findIndex(t => !t.used && t.ch === s.ch); if (pi < 0) return;
+  s.v = pi; s.lock = true; pool[pi].used = true; bantuan--; hintKata++; sfx('tap'); render();
+  if (slots.every(x => x.sp || x.v !== null)) cek();
+};
+$('bMenu').onclick = () => {
+  aktif = false; if (skor > best) { best = skor; try { localStorage.setItem(KR, best); } catch (e) {} }
+  if (ac) ac.suspend(); showRekor(); show('mulai');
+};
+$('bPlay').onclick = play; $('bUlang').onclick = play;
+addEventListener('keydown', e => {
+  if (!aktif || selesai) return;
+  const k = e.key.toUpperCase();
+  if (/^[A-Z]$/.test(k)) { const pi = pool.findIndex(t => !t.used && t.ch === k); if (pi >= 0) taruh(pi); }
+  if (e.key === 'Backspace') { for (let i = slots.length - 1; i >= 0; i--) if (!slots[i].sp && !slots[i].lock && slots[i].v !== null) { hapus(i); break; } }
+});
+showRekor(); show('mulai'); slots = []; pool = []; idx = 0; skor = 0; bantuan = 6; render();
+
+// ---------- hadiah: keinginan setelah menang, dikirim lewat WhatsApp ----------
+const NAMA_GAME = 'Tebak Gambar Cinta', LAYAR_AKHIR = 'akhir';
+const IDE = ['🍜 Makan enak','🌆 Jalan-jalan','🎀 Dibeliin sesuatu','🤗 Dipeluk lama','🎬 Nonton bareng'];
+$('hadiahTanya').textContent = `Selamat ${NAMA}, kamu menang! Apa keinginanmu setelah memenangkan game ini?`;
+IDE.forEach(t => {
+  const b = document.createElement('button'); b.textContent = t;
+  b.onclick = () => { $('wish').value = t; document.querySelectorAll('#pilihan button').forEach(x => x.classList.toggle('on', x === b)); };
+  $('pilihan').appendChild(b);
+});
+function pesanHadiah() {
+  const w = $('wish').value.trim();
+  return w ? `Hai ${NAMA_KAMU}! Aku (${NAMA}) sudah menang ${NAMA_GAME} 🏆 dengan skor ${skor}. Keinginanku: ${w} 💕` : '';
+}
+$('btnHadiah').onclick = () => { $(LAYAR_AKHIR).classList.add('hide'); $('hadiah').classList.remove('hide'); $('status').textContent = ''; };
+$('btnKembali').onclick = () => { $('hadiah').classList.add('hide'); $(LAYAR_AKHIR).classList.remove('hide'); };
+$('btnKirim').onclick = () => {
+  const m = pesanHadiah();
+  if (!m) { $('status').textContent = 'Tulis atau pilih keinginanmu dulu ya 😊'; return; }
+  window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(m)}`, '_blank');
+  $('status').textContent = 'WhatsApp terbuka. Tekan tombol kirim di sana ya! 💌';
+};
+$('btnSalin').onclick = async () => {
+  const m = pesanHadiah();
+  if (!m) { $('status').textContent = 'Tulis atau pilih keinginanmu dulu ya 😊'; return; }
+  try { await navigator.clipboard.writeText(m); $('status').textContent = 'Pesan tersalin! Tempel dan kirim ya 💕'; }
+  catch (e) { $('status').textContent = 'Gagal menyalin. Screenshot layar ini lalu kirim ya 📸'; }
+};
+</script>
+</body>
+</html>
